@@ -82,7 +82,10 @@ class _GoalsViewState extends State<GoalsView> {
           children: [
             // 1. Background Image
             Positioned.fill(
-              child: Image.asset('assets/images/home.png', fit: BoxFit.cover),
+              child: Image.asset(
+                'assets/images/paper_bg.png',
+                fit: BoxFit.cover,
+              ),
             ),
 
             // 2. Content
@@ -194,6 +197,9 @@ class _GoalsViewState extends State<GoalsView> {
                   category: cat,
                   allCategories: allCategories,
                   isReadOnly: isPastMonth,
+                  allowReaction:
+                      !(_selectedMonth >
+                          currentMonth), // Disable reaction for future
                   selectedMonth: _selectedMonth,
                 ),
               );

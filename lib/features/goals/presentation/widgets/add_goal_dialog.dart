@@ -72,7 +72,13 @@ class _AddGoalDialogState extends State<AddGoalDialog> {
     int formMonth = widget.goalToEdit?.month ?? widget.selectedMonth;
 
     return AlertDialog(
-      title: Text(widget.goalToEdit != null ? "Edit Goal" : "New Goal"),
+      title: Text(
+        widget.goalToEdit != null ? "Edit Goal" : "New Goal",
+        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+          fontSize: 32,
+          color: const Color(0xFF4E342E), // Charcoal
+        ),
+      ),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,

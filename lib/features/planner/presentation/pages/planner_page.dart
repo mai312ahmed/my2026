@@ -91,7 +91,10 @@ class _PlannerViewState extends State<PlannerView> {
           children: [
             // Background
             Positioned.fill(
-              child: Image.asset('assets/images/home.png', fit: BoxFit.cover),
+              child: Image.asset(
+                'assets/images/paper_bg.png',
+                fit: BoxFit.cover,
+              ),
             ),
             SafeArea(
               child: Column(
@@ -136,7 +139,7 @@ class _PlannerViewState extends State<PlannerView> {
                                       "Tasks",
                                       style: Theme.of(context)
                                           .textTheme
-                                          .headlineSmall
+                                          .headlineMedium
                                           ?.copyWith(
                                             fontWeight: FontWeight.bold,
                                             color: Colors.black87,
@@ -271,11 +274,11 @@ class _PlannerViewState extends State<PlannerView> {
                 numberOfParticles: 100, // Doubled from default 50
                 emissionFrequency: 0.02, // More particles per second
                 colors: const [
-                  Colors.green,
-                  Colors.blue,
-                  Colors.pink,
-                  Colors.orange,
-                  Colors.purple,
+                  AppTheme.primaryColor,
+                  AppTheme.secondaryColor,
+                  Colors.grey,
+                  Colors.blueGrey,
+                  Colors.amber,
                 ],
               ),
             ),

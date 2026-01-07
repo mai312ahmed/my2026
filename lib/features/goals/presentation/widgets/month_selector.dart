@@ -72,41 +72,81 @@ class _MonthSelectorState extends State<MonthSelector> {
       child: ListView.separated(
         controller: _scrollController,
         scrollDirection: Axis.horizontal,
-        itemCount: 12,
+        itemCount: 12, // Show all months
         separatorBuilder: (_, __) => const SizedBox(width: 8),
         itemBuilder: (context, index) {
           final month = index + 1;
+          final currentRealMonth = DateTime.now().month;
+
+          // Lock if month is arguably "too far in future" relative to now.
+          // Logic: If month > current + 2, it's locked.
+          final isLocked = month > currentRealMonth + 2;
+
           final isSelected = widget.selectedMonth == month;
           final label = _getMonthShortName(month);
 
           return GestureDetector(
-            onTap: () => widget.onMonthSelected(month),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              decoration: BoxDecoration(
-                color: isSelected ? AppTheme.primaryColor : Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
+            onTap: isLocked
+                ? () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          "Stay present! Plan for the near future. \uD83D\uDC23",
+                        ), // Chick emoji
+                        duration: Duration(seconds: 1),
+                      ),
+                    );
+                  }
+                : () => widget.onMonthSelected(month),
+            child: Opacity(
+              opacity: isLocked ? 0.5 : 1.0,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
                   color: isSelected
                       ? AppTheme.primaryColor
-                      : Colors.grey.shade300,
+                      : (isLocked ? Colors.grey.shade200 : Colors.white),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: isSelected
+                        ? AppTheme.primaryColor
+                        : Colors.grey.shade300,
+                  ),
+                  boxShadow: isSelected
+                      ? [
+                          BoxShadow(
+                            color: AppTheme.primaryColor.withValues(alpha: 0.3),
+                            blurRadius: 4,
+                            offset: const Offset(0, 2),
+                          ),
+                        ]
+                      : [],
                 ),
-                boxShadow: isSelected
-                    ? [
-                        BoxShadow(
-                          color: AppTheme.primaryColor.withValues(alpha: 0.3),
-                          blurRadius: 4,
-                          offset: const Offset(0, 2),
-                        ),
-                      ]
-                    : [],
-              ),
-              alignment: Alignment.center,
-              child: Text(
-                label,
-                style: TextStyle(
-                  color: isSelected ? Colors.white : Colors.black87,
-                  fontWeight: FontWeight.bold,
+                alignment: Alignment.center,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      label,
+                      style: TextStyle(
+                        color: isSelected
+                            ? Colors.white
+                            : (isLocked ? Colors.grey : Colors.black87),
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    if (isLocked) ...[
+                      const SizedBox(width: 4),
+                      Icon(
+                        Icons.lock_outline,
+                        size: 14,
+                        color: isLocked ? Colors.grey : Colors.black54,
+                      ),
+                    ],
+                  ],
                 ),
               ),
             ),

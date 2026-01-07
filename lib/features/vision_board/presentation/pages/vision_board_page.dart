@@ -116,7 +116,10 @@ class _VisionBoardViewState extends State<VisionBoardView> {
           children: [
             // 1. Background
             Positioned.fill(
-              child: Image.asset('assets/images/home.png', fit: BoxFit.cover),
+              child: Image.asset(
+                'assets/images/paper_bg.png',
+                fit: BoxFit.cover,
+              ),
             ),
 
             // 2. Background Tap Detector

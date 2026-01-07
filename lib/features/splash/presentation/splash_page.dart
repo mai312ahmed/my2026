@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/ui/torn_paper_clipper.dart';
 import '../../../../injection_container.dart' as di;
 import '../../../../core/services/notification_service.dart';
@@ -48,7 +49,7 @@ class _SplashPageState extends State<SplashPage>
 
     // Ensure we wait at least for the animation/delay
     await Future.delayed(
-      const Duration(seconds: 4),
+      const Duration(seconds: 8),
     ); // Reduced from 5 to feel snappier but allow init time
 
     if (mounted) {
@@ -68,47 +69,50 @@ class _SplashPageState extends State<SplashPage>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F5EB), // Warm Cream Paper
+      backgroundColor: AppTheme.backgroundColor, // Warm Paper from Theme
       body: FadeTransition(
         opacity: _opacityAnimation,
         child: Stack(
           children: [
             // 1. Centered Logo
             Center(
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 100), // Adjust for text
-                child: Image.asset(
-                  'assets/images/app_icon.png',
-                  width: 250,
-                  height: 250,
-                  fit: BoxFit.contain,
-                ),
+              child: Image.asset(
+                'assets/images/katkout.png',
+                width: double.infinity,
+                height: double.infinity,
+                fit: BoxFit.fill,
               ),
             ),
 
             // 2. "Paper Scrap" Text Overlay
             Align(
-              alignment: const Alignment(0, 0.45), // Positioned below logo
+              alignment: const Alignment(
+                0,
+                -0.65,
+              ), // Moved to top half (empty space)
               child: FadeTransition(
                 opacity: _opacityAnimation,
                 child: Transform.rotate(
                   angle: -0.05, // ~3 degrees tilt
                   child: PhysicalShape(
-                    color: Colors.white,
+                    color: Colors.white.withValues(
+                      alpha: 0.9,
+                    ), // Slightly transparent paper
                     elevation: 4,
                     shadowColor: Colors.black.withValues(alpha: 0.2),
                     clipper: TornPaperClipper(),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 40,
-                        vertical: 24,
+                        horizontal: 30,
+                        vertical: 20,
                       ),
                       child: Text(
-                        "See it. Plan it. Live it.",
+                        "هنحاول ونفشل\nونحاول ونفشل\nبس لازم نعرف انو\nمفيش فاشل بحاول\n♥️ أنت اشطر كتكوت ♥️",
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: Colors.grey[800],
-                          fontSize: 28,
+                          fontSize: 28, // Bigger for impact
                           fontWeight: FontWeight.bold,
+                          height: 1.4,
+                          color: AppTheme.charcoalColor,
                         ),
                         textAlign: TextAlign.center,
                       ),

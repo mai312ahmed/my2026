@@ -1,5 +1,4 @@
 import 'package:dartz/dartz.dart';
-import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 import 'package:uuid/uuid.dart';
 import '../../domain/entities/category.dart';
@@ -19,43 +18,43 @@ class GoalRepositoryImpl implements GoalRepository {
         CategoryModel(
           id: const Uuid().v4(),
           name: "Personal",
-          iconCode: "${Icons.person_outline.codePoint}",
+          iconCode: "personal",
           goals: <GoalModel>[],
         ),
         CategoryModel(
           id: const Uuid().v4(),
           name: "Career",
-          iconCode: "${Icons.work_outline.codePoint}",
+          iconCode: "career",
           goals: <GoalModel>[],
         ),
         CategoryModel(
           id: const Uuid().v4(),
           name: "Health",
-          iconCode: "${Icons.favorite_outline.codePoint}",
+          iconCode: "health",
           goals: <GoalModel>[],
         ),
         CategoryModel(
           id: const Uuid().v4(),
           name: "Financial",
-          iconCode: "${Icons.attach_money.codePoint}",
+          iconCode: "financial",
           goals: <GoalModel>[],
         ),
         CategoryModel(
           id: const Uuid().v4(),
           name: "Learning",
-          iconCode: "${Icons.school_outlined.codePoint}",
+          iconCode: "learning",
           goals: <GoalModel>[],
         ),
         CategoryModel(
           id: const Uuid().v4(),
           name: "Spiritual",
-          iconCode: "${Icons.self_improvement.codePoint}",
+          iconCode: "spiritual",
           goals: <GoalModel>[],
         ),
         CategoryModel(
           id: const Uuid().v4(),
           name: "Relationships",
-          iconCode: "${Icons.people_outline.codePoint}",
+          iconCode: "relationships",
           goals: <GoalModel>[],
         ),
       ];

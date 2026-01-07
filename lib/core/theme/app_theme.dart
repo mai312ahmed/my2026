@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  static const Color primaryColor = Color(0xFF7C4DFF);
-  static const Color secondaryColor = Color(0xFF4DB6AC);
-  static const Color backgroundColor = Colors.white;
+  // Katkout Palette: Yellow, Orange, Brown
+  static const Color primaryColor = Color(0xFFFDD835); // Bright Yellow
+  static const Color secondaryColor = Color(0xFFF57F17); // Orange
+  static const Color backgroundColor = Color(0xFFFFFDE7); // Very Light Cream
   static const Color tornPaperColor = Colors.white;
-  static const Color warmPaperColor = Color(0xFFF9F5EB);
-  static const Color charcoalColor = Color(0xFF2C2C2C);
+  static const Color warmPaperColor = Color(0xFFF9F5EB); // Creamy/Beige Paper
+  static const Color charcoalColor = Color(0xFF4E342E); // Warm Brown
 
   static ThemeData get lightTheme {
     return ThemeData(
@@ -19,47 +20,62 @@ class AppTheme {
         secondary: secondaryColor,
         surface: backgroundColor,
       ),
-      textTheme: GoogleFonts.caveatTextTheme().copyWith(
-        displayLarge: GoogleFonts.caveat(
-          fontSize: 42,
+      textTheme: TextTheme(
+        displayLarge: TextStyle(
+          fontFamily: GoogleFonts.caveat().fontFamily,
+          fontFamilyFallback: [GoogleFonts.arefRuqaa().fontFamily!],
+          fontSize: 48,
           fontWeight: FontWeight.bold,
-          color: Colors.black,
+          color: charcoalColor,
         ),
-        headlineLarge: GoogleFonts.caveat(
-          fontSize: 110,
+        headlineLarge: TextStyle(
+          fontFamily: GoogleFonts.caveat().fontFamily,
+          fontFamilyFallback: [GoogleFonts.arefRuqaa().fontFamily!],
+          fontSize: 100,
           fontWeight: FontWeight.bold,
           color: primaryColor,
         ),
-        headlineMedium: GoogleFonts.caveat(
-          fontSize: 48,
+        headlineMedium: TextStyle(
+          fontFamily: GoogleFonts.caveat().fontFamily,
+          fontFamilyFallback: [GoogleFonts.arefRuqaa().fontFamily!],
+          fontSize: 50,
           fontWeight: FontWeight.bold,
-          color: Colors.black87,
+          color: charcoalColor,
         ),
-        titleLarge: GoogleFonts.caveat(
-          fontSize: 28,
+        titleLarge: TextStyle(
+          fontFamily: GoogleFonts.caveat().fontFamily,
+          fontFamilyFallback: [GoogleFonts.arefRuqaa().fontFamily!],
+          fontSize: 30,
           fontWeight: FontWeight.bold,
-          color: Colors.black87,
+          color: charcoalColor,
         ),
-        bodyLarge: GoogleFonts.caveat(
+        bodyLarge: TextStyle(
+          fontFamily: GoogleFonts.caveat().fontFamily,
+          fontFamilyFallback: [GoogleFonts.arefRuqaa().fontFamily!],
+          fontSize: 26,
+          color: charcoalColor,
+          fontWeight: FontWeight.w700,
+        ),
+        bodyMedium: TextStyle(
+          fontFamily: GoogleFonts.caveat().fontFamily,
+          fontFamilyFallback: [GoogleFonts.arefRuqaa().fontFamily!],
           fontSize: 22,
-          color: Colors.black87,
+          color: charcoalColor.withValues(alpha: 0.8),
           fontWeight: FontWeight.w600,
         ),
-        bodyMedium: GoogleFonts.caveat(
-          fontSize: 18,
-          color: Colors.black54,
-          fontWeight: FontWeight.w500,
-        ),
-        labelLarge: GoogleFonts.caveat(
-          fontSize: 18,
+        labelLarge: TextStyle(
+          fontFamily: GoogleFonts.caveat().fontFamily,
+          fontFamilyFallback: [GoogleFonts.arefRuqaa().fontFamily!],
+          fontSize: 20,
           fontWeight: FontWeight.bold,
+          color: charcoalColor,
         ),
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
-        iconTheme: IconThemeData(color: Colors.black),
+        iconTheme: IconThemeData(color: charcoalColor),
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: primaryColor,

@@ -11,6 +11,7 @@ class GoalCategoryCard extends StatelessWidget {
   final Category category;
   final List<Category> allCategories;
   final bool isReadOnly;
+  final bool allowReaction;
   final int selectedMonth;
 
   const GoalCategoryCard({
@@ -18,6 +19,7 @@ class GoalCategoryCard extends StatelessWidget {
     required this.category,
     required this.allCategories,
     this.isReadOnly = false,
+    this.allowReaction = true,
     required this.selectedMonth,
   });
 
@@ -171,7 +173,9 @@ class GoalCategoryCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           GestureDetector(
-            onTap: isReadOnly ? null : () => _showStatusPicker(context, goal),
+            onTap: (isReadOnly || !allowReaction)
+                ? null
+                : () => _showStatusPicker(context, goal),
             child: Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
@@ -179,10 +183,12 @@ class GoalCategoryCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: isUnset
-                  ? const Icon(
+                  ? Icon(
                       Icons.add_reaction_outlined,
                       size: 24,
-                      color: Colors.grey,
+                      color: allowReaction
+                          ? Colors.grey
+                          : Colors.grey.withValues(alpha: 0.3),
                     )
                   : Text(emoji, style: const TextStyle(fontSize: 24)),
             ),
@@ -246,10 +252,7 @@ class GoalCategoryCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(
-              IconData(
-                int.tryParse(category.iconCode) ?? 0xe88a,
-                fontFamily: 'MaterialIcons',
-              ),
+              _getCategoryIcon(category.iconCode),
               color: AppTheme.secondaryColor,
             ),
           ),
@@ -263,9 +266,9 @@ class GoalCategoryCard extends StatelessWidget {
               ListTile(
                 onTap: () => _showAddGoalDialog(context),
                 leading: const Icon(Icons.add, color: AppTheme.primaryColor),
-                title: const Text(
+                title: Text(
                   "Add New Goal",
-                  style: TextStyle(
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: AppTheme.primaryColor,
                     fontWeight: FontWeight.bold,
                   ),
@@ -280,5 +283,29 @@ class GoalCategoryCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  IconData _getCategoryIcon(String code) {
+    switch (code) {
+      case "personal":
+        return Icons.person_outline;
+      case "career":
+        return Icons.work_outline;
+      case "health":
+        return Icons.favorite_outline;
+      case "financial":
+        return Icons.attach_money;
+      case "learning":
+        return Icons.school_outlined;
+      case "spiritual":
+        return Icons.self_improvement;
+      case "relationships":
+        return Icons.people_outline;
+      default:
+        // Attempt to parse int for backward compatibility (though likely won't tree shake well if strictly verified)
+        // Actually, if we use dynamic IconData here, the build might still fail tree shaking optimization.
+        // So we should return a static fallback.
+        return Icons.category;
+    }
   }
 }

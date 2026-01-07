@@ -42,7 +42,10 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
       ),
       title: Text(
         widget.taskToEdit != null ? "Edit Task" : "New Task",
-        style: Theme.of(context).textTheme.headlineSmall,
+        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+          fontSize: 32, // Adjust size for dialog
+          color: const Color(0xFF4E342E), // Charcoal
+        ),
       ),
       content: Column(
         mainAxisSize: MainAxisSize.min,

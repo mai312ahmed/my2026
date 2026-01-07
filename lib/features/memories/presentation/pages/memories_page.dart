@@ -47,7 +47,10 @@ class MemoriesView extends StatelessWidget {
           children: [
             // 1. Background Image
             Positioned.fill(
-              child: Image.asset('assets/images/home.png', fit: BoxFit.cover),
+              child: Image.asset(
+                'assets/images/paper_bg.png',
+                fit: BoxFit.cover,
+              ),
             ),
 
             // 2. Custom Menu Button (Since AppBar is gone)

@@ -42,8 +42,9 @@ class GoalsHeader extends StatelessWidget {
                 children: [
                   Text(
                     isPastMonth ? "Past Reflections" : "Monthly Progress",
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.bold,
+                      fontSize: 32,
                       color: AppTheme.primaryColor,
                     ),
                   ),
@@ -59,7 +60,9 @@ class GoalsHeader extends StatelessWidget {
                   else ...[
                     Text(
                       "$totalGoals active goals this month",
-                      style: Theme.of(context).textTheme.bodyMedium,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyLarge?.copyWith(fontSize: 20),
                     ),
                     const SizedBox(height: 12),
                     if (totalGoals > 0)
@@ -79,11 +82,12 @@ class GoalsHeader extends StatelessWidget {
                         ),
                         child: Text(
                           _getMotivationalQuote(progress),
-                          style: TextStyle(
-                            color: AppTheme.secondaryColor,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                          ),
+                          style: Theme.of(context).textTheme.bodyLarge
+                              ?.copyWith(
+                                color: AppTheme.secondaryColor,
+                                fontWeight: FontWeight.bold,
+                              ),
+                          textAlign: TextAlign.center,
                         ),
                       ),
                   ],
@@ -97,9 +101,10 @@ class GoalsHeader extends StatelessWidget {
                 percent: progress,
                 center: Text(
                   "${(progress * 100).toInt()}%",
-                  style: const TextStyle(
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.bold,
-                    fontSize: 20,
+                    fontSize: 24,
+                    color: AppTheme.charcoalColor,
                   ),
                 ),
                 progressColor: AppTheme.primaryColor,

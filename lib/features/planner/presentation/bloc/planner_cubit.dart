@@ -25,7 +25,7 @@ class PlannerCubit extends Cubit<PlannerState> {
 
     tasksResult.fold((failure) => emit(PlannerError(failure.toString())), (
       tasks,
-    ) {
+    ) async {
       final summary = summaryResult.getOrElse(() => null);
       emit(
         PlannerLoaded(tasks: tasks, selectedDate: date, daySummary: summary),

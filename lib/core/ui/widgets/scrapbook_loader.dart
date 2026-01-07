@@ -45,7 +45,7 @@ class _ScrapbookLoaderState extends State<ScrapbookLoader>
           ScaleTransition(
             scale: _scaleAnimation,
             child: Icon(
-              Icons.favorite,
+              Icons.hourglass_bottom,
               size: widget.size,
               color:
                   widget.color ?? AppTheme.primaryColor.withValues(alpha: 0.7),
@@ -54,10 +54,9 @@ class _ScrapbookLoaderState extends State<ScrapbookLoader>
           const SizedBox(height: 16),
           Text(
             "Loading...",
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              fontStyle: FontStyle.italic,
-              color: Colors.grey[600],
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
           ),
         ],
       ),
